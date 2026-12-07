@@ -43,8 +43,9 @@
 
 ## Color
 
-- Strategy: cool mineral paper neutrals paired with Deep Petrol Teal (OKLCH H=202), avoiding the AI default indigo/violet band (250 to 320), generic `#1D4ED8`, and warm cream tropes. Browser chrome (`::selection`, `caret-color`, scrollbar thumb) inherits the same Deep Petrol Teal ink.
-- Distribution: 60% mineral paper neutrals / 30% deep slate ink and soft layered structure / 10% Deep Petrol Teal accent
+- Strategy: cool mineral paper canvas paired with cheerful EdTech module identities — Teal (`Modul A` / Linear / Primary), Sky (`Modul B` / Symbolic Anchor), Amber (`Modul C` / Evaluators & SPLDV), Rose (`Modul D` / Teacher Curation), and Emerald (`Mode Siswa` / Geometry & Pass), avoiding generic AI indigo/violet (`250-320` hue band) and heavy side-tab stripes.
+- Distribution: 65% light neutral canvas & white cards / 25% crisp slate ink / 10% vivid high-contrast module accents (`-700` fills with white text for >= 4.5:1 AA contrast)
+- Tailwind v4 Adapter: `input.css` compiles via `@tailwindcss/cli` (`npm run build:css`) into minified static `style.css` (and deploys automatically via `.github/workflows/pages.yml`, while remaining 100% offline-ready via `file://`).
 - Palette (role -> OKLCH | hex):
   - bg: `oklch(0.974 0.004 180)` | `#F5F7F6`
   - surface: `oklch(0.996 0.002 180)` | `#FCFEFD`
@@ -172,10 +173,11 @@
 
 ## Slop audit
 
-- Date: 2026-11-23 | Result: pass (Lembar Modern browser-verified across 1440px, 768px, and 375px with 0 console errors and 0 horizontal overflow)
-- Notes: Applied concentric radii (`16px/12px/10px/9999px`), Bricolage Grotesque + IBM Plex Sans/Mono typography, floating pill-track stepper (switching mobile `<= 639px` to `flex-wrap` pills so zero labels truncate), soft micro-ring elevation (border XOR shadow), tactile `:active { transform: scale(0.97) }` press feedback, Deep Petrol `::selection` / `caret-color`, and zero `border-left-width: 4px` or `transition: all`.
+- Date: 2026-12-07 | Result: pass (Tailwind CSS v4 CLI build `v4.3.5` browser-verified across 1440px, 768px, and 375px with 0 console errors and 0 horizontal overflow)
+- Notes: Refactored HTML and CSS to full Tailwind CSS v4 (`input.css` -> minified `style.css`) with EdTech Cerah & Playful per-module accents (Teal, Sky, Amber, Rose, Emerald), top gradient spectrum bar, vivid colored preset indicator dots, restored `list-disc` / `list-decimal` markers over Preflight reset, tactile `:active` `scale(0.97)`, and Option 2 GitHub Actions workflow (`.github/workflows/pages.yml`). Zero `border-left-width: 4px`, zero `transition: all`, and zero purple/indigo slop.
 
 ## Changelog
 
+- 2026-12-07: Migrated styling architecture to full Tailwind CSS v4 (`input.css` -> `style.css` via `@tailwindcss/cli`), added EdTech Cerah & Playful module color identities (Teal, Sky, Amber, Rose, Emerald), and configured Option 2 GitHub Actions Pages build workflow (`.github/workflows/pages.yml`).
 - 2026-11-23: Upgraded Lembar to Lembar Modern with concentric rounded radii (`16px/12px/10px/9999px`), Bricolage Grotesque display headings, pill-track workflow stepper, subtle soft elevation, tactile `:active` `scale(0.97)` press physics, and styled browser selection/caret tokens.
 - 2026-11-23: Initialized Lembar design system in `DESIGN.md` to replace generic Tailwind-blue SaaS card defaults with an unboxed editorial proofsheet workbench.

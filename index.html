@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F5F7F6">
+  <meta name="theme-color" content="#F4F8F8">
   <title>RumusJadiCerita — Generator Soal Cerita Matematika Berbasis Hobi</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,51 +13,60 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <a class="skip-link fixed left-4 -top-16 z-50 rounded-[10px] bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-md focus:top-3" href="#main-content">Lewati ke konten utama</a>
 
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="header-top">
+  <header class="border-b border-slate-900/10 bg-white">
+    <div class="h-1 w-full bg-gradient-to-r from-teal-500 via-amber-400 to-rose-400" aria-hidden="true"></div>
+    <div class="mx-auto flex max-w-7xl flex-col gap-3.5 px-4 py-4 sm:px-6 lg:py-4.5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="brand-block">
-          <h1>RumusJadiCerita <span translate="no">PBK</span></h1>
-          <p class="subtitle">Ubah rumus matematika jadi soal cerita sesuai hobi siswa, lengkap sama cek otomatis</p>
+          <h1 class="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem]">
+            RumusJadiCerita
+            <span class="ml-1.5 inline-block rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 align-middle font-mono text-xs font-semibold tracking-wider text-teal-900" translate="no">PBK</span>
+          </h1>
+          <p class="mt-1 max-w-[68ch] text-[15px] leading-snug text-slate-600">
+            Ubah rumus matematika jadi soal cerita sesuai hobi siswa, lengkap sama cek otomatis
+          </p>
         </div>
 
-        <div class="layout-switcher" role="group" aria-label="Mode Tampilan">
-          <button type="button" id="btn-layout-guided" class="mode-tab is-active" aria-pressed="true">
+        <div class="grid w-full grid-cols-2 gap-1 rounded-xl bg-[#e6eeee] p-1 shadow-[inset_0_0_0_1px_rgba(15,23,42,0.06)] sm:inline-flex sm:w-auto" role="group" aria-label="Mode Tampilan">
+          <button type="button" id="btn-layout-guided" class="mode-tab is-active justify-center" aria-pressed="true">
             <span class="btn-icon" data-icon="layers" aria-hidden="true"></span>
             <span>Per Langkah</span>
           </button>
-          <button type="button" id="btn-layout-overview" class="mode-tab" aria-pressed="false">
+          <button type="button" id="btn-layout-overview" class="mode-tab justify-center" aria-pressed="false">
             <span class="btn-icon" data-icon="sliders" aria-hidden="true"></span>
             <span>Lihat Semua</span>
           </button>
         </div>
       </div>
 
-      <div class="preset-bar" role="group" aria-label="Contoh Kasus">
-        <span class="preset-bar-label">Contoh Kasus:</span>
-        <div class="preset-group">
+      <div class="flex flex-wrap items-center gap-2 border-t border-slate-900/5 pt-3.5 sm:gap-3" role="group" aria-label="Contoh Kasus">
+        <span class="text-sm font-semibold text-slate-500">Contoh Kasus:</span>
+        <div class="flex flex-wrap gap-2">
           <button type="button" id="preset-case1" class="preset-btn is-active" data-preset="case1">
-            Kasus 1: Linear (Kedai Es Teh)
+            <span class="h-2 w-2 shrink-0 rounded-full bg-teal-600" aria-hidden="true"></span>
+            <span>Kasus 1: Linear (Kedai Es Teh)</span>
           </button>
           <button type="button" id="preset-case2" class="preset-btn" data-preset="case2">
-            Kasus 2: SPLDV (Roblox)
+            <span class="h-2 w-2 shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span>
+            <span>Kasus 2: SPLDV (Roblox)</span>
           </button>
           <button type="button" id="preset-case3" class="preset-btn" data-preset="case3">
-            Kasus 3: Geometri SD (PC)
+            <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-600" aria-hidden="true"></span>
+            <span>Kasus 3: Geometri SD (PC)</span>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <nav class="workflow-stepper" aria-label="Alur Kerja">
-    <div class="stepper-inner">
+  <nav class="px-4 pt-4 sm:px-6" aria-label="Alur Kerja">
+    <div class="stepper-inner mx-auto max-w-7xl">
       <button type="button" class="step-btn is-active" data-stage="1" aria-current="step">
         <span class="step-num">01</span>
         <span class="step-text">Atur Soal</span>
@@ -83,26 +92,28 @@
     </div>
   </nav>
 
-  <div id="global-notice" class="global-notice" role="status" aria-live="polite" hidden></div>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div id="global-notice" class="mt-4 rounded-xl border border-amber-500/60 bg-amber-50 px-4 py-3 text-[15px] font-semibold text-amber-900" role="status" aria-live="polite" hidden></div>
+  </div>
 
-  <main id="main-content" class="main-shell">
+  <main id="main-content" class="mx-auto max-w-7xl px-4 pt-5 pb-10 sm:px-6">
     <!-- TEACHER WORKBENCH (SUPPORTS GUIDED STAGE-BY-STAGE & 2-COLUMN OVERVIEW) -->
     <section id="view-teacher" class="teacher-view" data-layout="guided" data-stage="1" aria-label="Area Kerja Guru">
       <div class="stages-container">
         <!-- STAGE 1: MODUL A + SCENARIO BRIEF -->
         <div id="stage-1" class="stage-section" data-stage-section="1">
-          <section id="panel-input" class="panel" aria-labelledby="heading-input">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <span class="module-code">Modul A</span>
-                <h2 id="heading-input">Atur Soal &amp; Minat</h2>
+          <section id="panel-input" class="panel min-w-0 scroll-mt-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" aria-labelledby="heading-input">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 pb-3.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+                <span class="rounded-full bg-teal-50 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-teal-800 ring-1 ring-teal-200">Modul A</span>
+                <h2 id="heading-input" class="font-display text-xl font-bold tracking-tight text-slate-900">Atur Soal &amp; Minat</h2>
               </div>
               <span id="active-preset-chip" class="status-chip chip-neutral">Contoh: Kasus 1</span>
             </div>
 
-            <form id="input-form" class="param-form" novalidate>
-              <div class="field-group">
-                <label for="input-topic">Pilih Materi</label>
+            <form id="input-form" class="flex flex-col gap-5" novalidate>
+              <div class="flex min-w-0 flex-col gap-1.5">
+                <label for="input-topic" class="cursor-pointer text-sm font-semibold text-slate-700">Pilih Materi</label>
                 <select id="input-topic" name="topic">
                   <option value="linear">Fungsi Linear (y = c ± mx)</option>
                   <option value="spldv">SPLDV (Dua Persamaan Linear)</option>
@@ -111,32 +122,32 @@
               </div>
 
               <!-- DYNAMIC PARAMS: LINEAR -->
-              <fieldset id="fields-linear" class="param-fieldset">
-                <legend>Angka Rumus Linear</legend>
-                <div class="form-grid form-grid-3">
-                  <div class="field-group">
-                    <label for="lin-c">Saldo / Nilai Awal (c)</label>
+              <fieldset id="fields-linear" class="param-fieldset m-0 flex flex-col gap-3 border-t border-slate-900/10 pt-4">
+                <legend class="pr-2 font-sans text-[15px] font-bold text-slate-900">Angka Rumus Linear</legend>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="lin-c" class="cursor-pointer text-sm font-semibold text-slate-700">Saldo / Nilai Awal (c)</label>
                     <input type="text" id="lin-c" name="lin_c" inputmode="decimal" autocomplete="off" placeholder="25000…">
                   </div>
-                  <div class="field-group">
-                    <label for="lin-m">Harga / Perubahan (m)</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="lin-m" class="cursor-pointer text-sm font-semibold text-slate-700">Harga / Perubahan (m)</label>
                     <input type="text" id="lin-m" name="lin_m" inputmode="decimal" autocomplete="off" placeholder="3000…">
                   </div>
-                  <div class="field-group">
-                    <label for="lin-x">Jumlah (x)</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="lin-x" class="cursor-pointer text-sm font-semibold text-slate-700">Jumlah (x)</label>
                     <input type="text" id="lin-x" name="lin_x" inputmode="decimal" autocomplete="off" placeholder="4…">
                   </div>
                 </div>
-                <div class="form-grid form-grid-2">
-                  <div class="field-group">
-                    <label for="lin-op">Operasi Hitung</label>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="lin-op" class="cursor-pointer text-sm font-semibold text-slate-700">Operasi Hitung</label>
                     <select id="lin-op" name="lin_op">
                       <option value="-">Berkurang (y = c − mx)</option>
                       <option value="+">Bertambah (y = mx + c)</option>
                     </select>
                   </div>
-                  <div class="field-group">
-                    <label for="lin-currency">Mata Uang</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="lin-currency" class="cursor-pointer text-sm font-semibold text-slate-700">Mata Uang</label>
                     <select id="lin-currency" name="lin_currency">
                       <option value="Rp">Rupiah (Rp)</option>
                       <option value="$">Dolar AS ($)</option>
@@ -146,46 +157,46 @@
               </fieldset>
 
               <!-- DYNAMIC PARAMS: SPLDV -->
-              <fieldset id="fields-spldv" class="param-fieldset" hidden>
-                <legend>Angka SPLDV (a₁x + b₁y = c₁ &amp; a₂x + b₂y = c₂)</legend>
-                <div class="spldv-row-label">Persamaan 1</div>
-                <div class="form-grid form-grid-3">
-                  <div class="field-group">
-                    <label for="spldv-a1">Angka a₁</label>
+              <fieldset id="fields-spldv" class="param-fieldset m-0 flex flex-col gap-3 border-t border-slate-900/10 pt-4" hidden>
+                <legend class="pr-2 font-sans text-[15px] font-bold text-slate-900">Angka SPLDV (a₁x + b₁y = c₁ &amp; a₂x + b₂y = c₂)</legend>
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Persamaan 1</div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="spldv-a1" class="cursor-pointer text-sm font-semibold text-slate-700">Angka a₁</label>
                     <input type="text" id="spldv-a1" name="spldv_a1" inputmode="decimal" autocomplete="off" placeholder="1…">
                   </div>
-                  <div class="field-group">
-                    <label for="spldv-b1">Angka b₁</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="spldv-b1" class="cursor-pointer text-sm font-semibold text-slate-700">Angka b₁</label>
                     <input type="text" id="spldv-b1" name="spldv_b1" inputmode="decimal" autocomplete="off" placeholder="1…">
                   </div>
-                  <div class="field-group">
-                    <label for="spldv-c1">Total c₁</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="spldv-c1" class="cursor-pointer text-sm font-semibold text-slate-700">Total c₁</label>
                     <input type="text" id="spldv-c1" name="spldv_c1" inputmode="decimal" autocomplete="off" placeholder="40…">
                   </div>
                 </div>
-                <div class="spldv-row-label">Persamaan 2</div>
-                <div class="form-grid form-grid-3">
-                  <div class="field-group">
-                    <label for="spldv-a2">Angka a₂</label>
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">Persamaan 2</div>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="spldv-a2" class="cursor-pointer text-sm font-semibold text-slate-700">Angka a₂</label>
                     <input type="text" id="spldv-a2" name="spldv_a2" inputmode="decimal" autocomplete="off" placeholder="2…">
                   </div>
-                  <div class="field-group">
-                    <label for="spldv-b2">Angka b₂</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="spldv-b2" class="cursor-pointer text-sm font-semibold text-slate-700">Angka b₂</label>
                     <input type="text" id="spldv-b2" name="spldv_b2" inputmode="decimal" autocomplete="off" placeholder="5…">
                   </div>
-                  <div class="field-group">
-                    <label for="spldv-c2">Total c₂</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="spldv-c2" class="cursor-pointer text-sm font-semibold text-slate-700">Total c₂</label>
                     <input type="text" id="spldv-c2" name="spldv_c2" inputmode="decimal" autocomplete="off" placeholder="140…">
                   </div>
                 </div>
               </fieldset>
 
               <!-- DYNAMIC PARAMS: GEOMETRY -->
-              <fieldset id="fields-geometry" class="param-fieldset" hidden>
-                <legend>Ukuran Benda Asli (Simulasi Sensor TensorFlow Lite &amp; ARCore)</legend>
-                <div class="form-grid form-grid-2">
-                  <div class="field-group">
-                    <label for="geo-preset">Contoh Benda</label>
+              <fieldset id="fields-geometry" class="param-fieldset m-0 flex flex-col gap-3 border-t border-slate-900/10 pt-4" hidden>
+                <legend class="pr-2 font-sans text-[15px] font-bold text-slate-900">Ukuran Benda Asli (Simulasi Sensor TensorFlow Lite &amp; ARCore)</legend>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-preset" class="cursor-pointer text-sm font-semibold text-slate-700">Contoh Benda</label>
                     <select id="geo-preset" name="geo_preset">
                       <option value="pc_keyboard">Unit PC dan Keyboard</option>
                       <option value="buku_tablet">Buku Paket dan Tablet</option>
@@ -194,8 +205,8 @@
                       <option value="custom">Atur Sendiri</option>
                     </select>
                   </div>
-                  <div class="field-group">
-                    <label for="geo-unit">Satuan Ukur</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-unit" class="cursor-pointer text-sm font-semibold text-slate-700">Satuan Ukur</label>
                     <select id="geo-unit" name="geo_unit">
                       <option value="m">Meter (m)</option>
                       <option value="cm">Sentimeter (cm)</option>
@@ -203,48 +214,48 @@
                   </div>
                 </div>
 
-                <div class="form-grid form-grid-3">
-                  <div class="field-group">
-                    <label for="geo-obj1">Nama Benda 1</label>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-obj1" class="cursor-pointer text-sm font-semibold text-slate-700">Nama Benda 1</label>
                     <input type="text" id="geo-obj1" name="geo_obj1" autocomplete="off" placeholder="Unit PC…">
                   </div>
-                  <div class="field-group">
-                    <label for="geo-p1">Panjang p₁</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-p1" class="cursor-pointer text-sm font-semibold text-slate-700">Panjang p₁</label>
                     <input type="text" id="geo-p1" name="geo_p1" inputmode="decimal" autocomplete="off" placeholder="0,51…">
                   </div>
-                  <div class="field-group">
-                    <label for="geo-l1">Lebar l₁</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-l1" class="cursor-pointer text-sm font-semibold text-slate-700">Lebar l₁</label>
                     <input type="text" id="geo-l1" name="geo_l1" inputmode="decimal" autocomplete="off" placeholder="0,36…">
                   </div>
                 </div>
 
-                <div class="form-grid form-grid-3">
-                  <div class="field-group">
-                    <label for="geo-obj2">Nama Benda 2</label>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-obj2" class="cursor-pointer text-sm font-semibold text-slate-700">Nama Benda 2</label>
                     <input type="text" id="geo-obj2" name="geo_obj2" autocomplete="off" placeholder="Keyboard…">
                   </div>
-                  <div class="field-group">
-                    <label for="geo-p2">Panjang p₂</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-p2" class="cursor-pointer text-sm font-semibold text-slate-700">Panjang p₂</label>
                     <input type="text" id="geo-p2" name="geo_p2" inputmode="decimal" autocomplete="off" placeholder="0,41…">
                   </div>
-                  <div class="field-group">
-                    <label for="geo-l2">Lebar l₂</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="geo-l2" class="cursor-pointer text-sm font-semibold text-slate-700">Lebar l₂</label>
                     <input type="text" id="geo-l2" name="geo_l2" inputmode="decimal" autocomplete="off" placeholder="0,15…">
                   </div>
                 </div>
 
-                <label class="checkbox-label" for="geo-convert-cm">
-                  <input type="checkbox" id="geo-convert-cm" name="geo_convert_cm">
+                <label class="inline-flex min-h-10 cursor-pointer items-center gap-2.5 py-1 text-[15px] text-slate-800" for="geo-convert-cm">
+                  <input type="checkbox" id="geo-convert-cm" name="geo_convert_cm" class="h-4.5 w-4.5 shrink-0 cursor-pointer accent-teal-700">
                   <span>Ubah otomatis ke cm biar gampang buat anak SD</span>
                 </label>
               </fieldset>
 
               <!-- INTEREST & PEDAGOGICAL PARAMS -->
-              <fieldset class="param-fieldset">
-                <legend>Hobi Siswa &amp; Pengaturan Kelas</legend>
-                <div class="form-grid form-grid-2">
-                  <div class="field-group">
-                    <label for="input-hobby-preset">Pilih Hobi / Topik</label>
+              <fieldset class="param-fieldset m-0 flex flex-col gap-3 border-t border-slate-900/10 pt-4">
+                <legend class="pr-2 font-sans text-[15px] font-bold text-slate-900">Hobi Siswa &amp; Pengaturan Kelas</legend>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="input-hobby-preset" class="cursor-pointer text-sm font-semibold text-slate-700">Pilih Hobi / Topik</label>
                     <select id="input-hobby-preset" name="hobby_preset">
                       <option value="joes_juice_bar">Kedai Es Teh Nusantara (Minuman)</option>
                       <option value="roblox">Roblox (Game Online)</option>
@@ -253,47 +264,47 @@
                       <option value="kpop">Konser Musik Indonesia</option>
                     </select>
                   </div>
-                  <div class="field-group">
-                    <label for="input-hobby-keyword">Kata Kunci Spesifik</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="input-hobby-keyword" class="cursor-pointer text-sm font-semibold text-slate-700">Kata Kunci Spesifik</label>
                     <input type="text" id="input-hobby-keyword" name="hobby_keyword" autocomplete="off" placeholder="Contoh: Kedai Es Teh Nusantara, Futsal…">
                   </div>
                 </div>
 
-                <div class="form-grid form-grid-4">
-                  <div class="field-group">
-                    <label for="input-student-name">Nama Siswa</label>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="input-student-name" class="cursor-pointer text-sm font-semibold text-slate-700">Nama Siswa</label>
                     <input type="text" id="input-student-name" name="student_name" autocomplete="off" placeholder="Contoh: Raka, Budi…">
                   </div>
-                  <div class="field-group">
-                    <label for="input-grade">Jenjang</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="input-grade" class="cursor-pointer text-sm font-semibold text-slate-700">Jenjang</label>
                     <select id="input-grade" name="grade">
                       <option value="SD">SD (Kelas 4–6)</option>
                       <option value="SMP7">SMP Kelas 7 (Pemula)</option>
                       <option value="SMP">SMP (Kelas 8–9)</option>
                     </select>
                   </div>
-                  <div class="field-group">
-                    <label for="input-difficulty">Level Soal</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="input-difficulty" class="cursor-pointer text-sm font-semibold text-slate-700">Level Soal</label>
                     <select id="input-difficulty" name="difficulty">
                       <option value="Easy">Mudah (Easy)</option>
                       <option value="Intermediate">Sedang (Intermediate)</option>
                       <option value="Advanced">Tantangan (Advanced)</option>
                     </select>
                   </div>
-                  <div class="field-group">
-                    <label for="input-max-words">Maks. Kata</label>
+                  <div class="flex min-w-0 flex-col gap-1.5">
+                    <label for="input-max-words" class="cursor-pointer text-sm font-semibold text-slate-700">Maks. Kata</label>
                     <input type="number" id="input-max-words" name="max_words" min="20" max="200" inputmode="numeric" autocomplete="off">
                   </div>
                 </div>
 
-                <label class="checkbox-label" for="input-scaffolding">
-                  <input type="checkbox" id="input-scaffolding" name="scaffolding">
+                <label class="inline-flex min-h-10 cursor-pointer items-center gap-2.5 py-1 text-[15px] text-slate-800" for="input-scaffolding">
+                  <input type="checkbox" id="input-scaffolding" name="scaffolding" class="h-4.5 w-4.5 shrink-0 cursor-pointer accent-teal-700">
                   <span>Tampilkan rumus bantuan di soal (cocok buat pemula)</span>
                 </label>
               </fieldset>
 
-              <div class="form-actions">
-                <button type="button" id="btn-generate" class="btn btn-secondary btn-full">
+              <div class="pt-1">
+                <button type="button" id="btn-generate" class="btn w-full border-slate-300 bg-white text-slate-900 shadow-xs hover:border-slate-400 hover:bg-slate-50">
                   <span class="btn-icon" data-icon="sparkles" aria-hidden="true"></span>
                   <span>Buat Ulang Soal</span>
                 </button>
@@ -301,40 +312,38 @@
             </form>
           </section>
 
-          <aside id="stage1-summary" class="panel companion-panel" data-guided-only="true" aria-labelledby="heading-s1-summary">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <h2 id="heading-s1-summary">Gambaran Soal &amp; Hasil Awal</h2>
+          <aside id="stage1-summary" class="panel flex min-w-0 scroll-mt-4 flex-col gap-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" data-guided-only="true" aria-labelledby="heading-s1-summary">
+            <div class="border-b border-slate-900/10 pb-3.5">
+              <h2 id="heading-s1-summary" class="font-display text-xl font-bold tracking-tight text-slate-900">Gambaran Soal &amp; Hasil Awal</h2>
+            </div>
+
+            <div class="border-b border-slate-900/10 pb-4">
+              <h3 id="s1-case-title" class="mb-1.5 font-sans text-base font-bold text-slate-900">Kasus 1 — Aljabar Linear (Kedai Es Teh Nusantara)</h3>
+              <p id="s1-case-desc" class="m-0 text-[15px] leading-relaxed text-slate-600"></p>
+            </div>
+
+            <div class="flex flex-col gap-2.5 rounded-xl bg-teal-50/75 p-4 ring-1 ring-teal-200/80">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="text-sm font-semibold text-teal-900">Rumus yang Dipakai</span>
+                <div id="s1-formula" class="text-base font-semibold tabular-nums text-slate-900" translate="no"></div>
+              </div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-teal-900/10 pt-2.5">
+                <span class="text-sm font-semibold text-teal-900">Jawaban Benar</span>
+                <strong id="s1-answer" class="font-mono text-[17px] font-semibold tabular-nums text-teal-950" translate="no">—</strong>
               </div>
             </div>
 
-            <div class="brief-box">
-              <h3 id="s1-case-title" class="brief-title">Kasus 1 — Aljabar Linear (Kedai Es Teh Nusantara)</h3>
-              <p id="s1-case-desc" class="brief-desc"></p>
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-sans text-sm font-semibold text-slate-700">Hasil Cek Awal (4 Agen)</h3>
+              <div id="s1-agents-mini" class="flex flex-col gap-2" aria-live="polite"></div>
             </div>
 
-            <div class="summary-metric-card">
-              <div class="summary-row">
-                <span class="summary-label">Rumus yang Dipakai</span>
-                <div id="s1-formula" class="summary-formula tabular-nums" translate="no"></div>
-              </div>
-              <div class="summary-row">
-                <span class="summary-label">Jawaban Benar</span>
-                <strong id="s1-answer" class="summary-answer tabular-nums" translate="no">—</strong>
-              </div>
-            </div>
-
-            <div class="mini-section">
-              <h3 class="mini-heading">Hasil Cek Awal (4 Agen)</h3>
-              <div id="s1-agents-mini" class="mini-agent-list" aria-live="polite"></div>
-            </div>
-
-            <div class="companion-actions">
-              <button type="button" id="btn-s1-next" class="btn btn-primary">
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button type="button" id="btn-s1-next" class="btn bg-teal-700 text-white shadow-primary-btn hover:bg-teal-800">
                 <span>Buat Soal &amp; Lihat Rumusnya</span>
                 <span class="btn-icon" data-icon="arrowRight" aria-hidden="true"></span>
               </button>
-              <button type="button" id="btn-s1-jump-eval" class="btn btn-secondary">
+              <button type="button" id="btn-s1-jump-eval" class="btn border-slate-300/80 bg-transparent text-slate-700 hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900">
                 <span>Langsung Cek 4 Agen</span>
               </button>
             </div>
@@ -343,13 +352,13 @@
 
         <!-- STAGE 2: MODUL B (SYMBOLIC + PROMPT) & DRAFT PREVIEW -->
         <div id="stage-2" class="stage-section" data-stage-section="2">
-          <section id="panel-symbolic" class="panel symbolic-panel" aria-labelledby="heading-symbolic">
-            <div class="panel-header symbolic-header">
-              <div class="panel-title-group">
-                <span class="module-code module-code-dark">Modul B</span>
-                <h2 id="heading-symbolic">Rumus Kunci &amp; Aturan Soal</h2>
+          <section id="panel-symbolic" class="panel min-w-0 scroll-mt-4 rounded-2xl bg-[#102024] p-5 text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_14px_32px_-12px_rgba(15,23,42,0.3)] sm:p-6" aria-labelledby="heading-symbolic">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-3.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+                <span class="rounded-full bg-sky-400/15 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-sky-300 ring-1 ring-sky-400/35">Modul B</span>
+                <h2 id="heading-symbolic" class="font-display text-xl font-bold tracking-tight text-slate-50">Rumus Kunci &amp; Aturan Soal</h2>
               </div>
-              <div class="code-tabs" role="tablist" aria-label="Pilih Kode Python atau Aturan Prompt">
+              <div class="inline-flex flex-wrap gap-1 rounded-[10px] border border-slate-700/80 bg-[#0A1417] p-1" role="tablist" aria-label="Pilih Kode Python atau Aturan Prompt">
                 <button type="button" id="tab-step-a" class="code-tab is-active" role="tab" aria-selected="true" aria-controls="pane-step-a">
                   Kode Python
                 </button>
@@ -359,40 +368,38 @@
               </div>
             </div>
 
-            <div class="formula-strip">
-              <span class="formula-label">Rumus:</span>
-              <div id="symbolic-formula" class="formula-render" translate="no"></div>
+            <div class="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-slate-700/70 bg-[#172B30] px-4 py-3">
+              <span class="text-sm font-semibold text-slate-300">Rumus:</span>
+              <div id="symbolic-formula" class="text-base tabular-nums text-white" translate="no"></div>
             </div>
 
             <div id="pane-step-a" role="tabpanel" aria-labelledby="tab-step-a">
-              <pre class="code-block" translate="no"><code id="symbolic-code"></code></pre>
+              <pre class="m-0 overflow-x-auto rounded-xl border border-slate-700/70 bg-[#0B1518] p-4 font-mono text-sm leading-relaxed text-slate-100 [tab-size:4]" translate="no"><code id="symbolic-code"></code></pre>
             </div>
 
             <div id="pane-step-b" role="tabpanel" aria-labelledby="tab-step-b" hidden>
-              <pre class="code-block prompt-block"><code id="constraint-prompt-code"></code></pre>
+              <pre class="m-0 overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-slate-700/70 bg-[#0B1518] p-4 font-sans text-[15px] leading-relaxed text-slate-100"><code id="constraint-prompt-code"></code></pre>
             </div>
 
-            <div class="symbolic-footer">
-              <span class="symbolic-answer-label">Jawaban:</span>
-              <strong id="symbolic-answer" class="symbolic-answer-value" translate="no">—</strong>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-700/70 pt-3.5">
+              <span class="text-sm font-semibold text-slate-300">Jawaban:</span>
+              <strong id="symbolic-answer" class="font-mono text-[17px] font-semibold tabular-nums text-sky-300" translate="no">—</strong>
             </div>
           </section>
 
-          <aside id="stage2-draft-preview" class="panel companion-panel" data-guided-only="true" aria-labelledby="heading-s2-draft">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <h2 id="heading-s2-draft">Draf Soal Cerita</h2>
-              </div>
+          <aside id="stage2-draft-preview" class="panel flex min-w-0 scroll-mt-4 flex-col gap-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" data-guided-only="true" aria-labelledby="heading-s2-draft">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 pb-3.5">
+              <h2 id="heading-s2-draft" class="font-display text-xl font-bold tracking-tight text-slate-900">Draf Soal Cerita</h2>
               <span id="s2-word-count" class="status-chip chip-neutral">0 / 65 kata</span>
             </div>
 
-            <div id="s2-chips" class="student-chips"></div>
+            <div id="s2-chips" class="flex flex-wrap gap-2"></div>
 
-            <div class="draft-preview-card">
-              <p id="s2-draft-text" class="draft-preview-text"></p>
+            <div class="rounded-xl bg-sky-50/55 p-5 ring-1 ring-sky-200/80">
+              <p id="s2-draft-text" class="m-0 max-w-[65ch] text-[17px] leading-[1.72] text-slate-900"></p>
             </div>
 
-            <p class="companion-note">
+            <p class="m-0 text-sm leading-relaxed text-slate-600">
               Angka dihitung pakai kode Python biar nggak ngaco, terus ceritanya dibikin ikut aturan prompt tanpa angka pengecoh.
             </p>
           </aside>
@@ -400,59 +407,57 @@
 
         <!-- STAGE 3: MODUL C (4 AGENTS + REFINEMENT) & LIVE DRAFT CONTEXT -->
         <div id="stage-3" class="stage-section" data-stage-section="3">
-          <section id="panel-agents" class="panel" aria-labelledby="heading-agents">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <span class="module-code">Modul C</span>
-                <h2 id="heading-agents">Cek Kualitas Otomatis (4 Agen)</h2>
+          <section id="panel-agents" class="panel min-w-0 scroll-mt-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" aria-labelledby="heading-agents">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/10 pb-3.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+                <span class="rounded-full bg-amber-50 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-amber-800 ring-1 ring-amber-200">Modul C</span>
+                <h2 id="heading-agents" class="font-display text-xl font-bold tracking-tight text-slate-900">Cek Kualitas Otomatis (4 Agen)</h2>
               </div>
-              <div class="agents-meta">
+              <div class="flex flex-wrap gap-2">
                 <span id="agents-summary" class="status-chip chip-pass">4/4 Lulus</span>
                 <span id="refinement-iteration" class="status-chip chip-neutral">Revisi 1 / 5</span>
               </div>
             </div>
 
-            <div id="agents-grid" class="agents-grid" aria-live="polite">
+            <div id="agents-grid" class="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-live="polite">
               <!-- Populated dynamically by script.js -->
             </div>
 
-            <div class="refinement-bar">
-              <div class="refinement-info">
-                <span class="refinement-title">Perbaikan Otomatis (<span translate="no">Refinement Agent</span>)</span>
-                <span id="refinement-hint" class="refinement-hint">Mantap, semua agen sudah lulus!</span>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50/80 px-4 py-3.5 ring-1 ring-amber-200/80">
+              <div class="flex min-w-0 flex-col gap-0.5">
+                <span class="text-[15px] font-bold text-slate-900">Perbaikan Otomatis (<span translate="no">Refinement Agent</span>)</span>
+                <span id="refinement-hint" class="text-sm text-slate-700">Mantap, semua agen sudah lulus!</span>
               </div>
-              <button type="button" id="btn-refine" class="btn btn-accent">
+              <button type="button" id="btn-refine" class="btn bg-amber-700 text-white shadow-primary-btn hover:bg-amber-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none">
                 <span class="btn-icon" data-icon="refresh" aria-hidden="true"></span>
                 <span>Perbaiki Otomatis</span>
               </button>
             </div>
 
-            <div id="refinement-log" class="refinement-log" aria-live="polite" hidden>
-              <h3 class="refinement-log-title">Yang Sudah Diperbaiki</h3>
-              <ul id="refinement-log-list" class="refinement-log-list"></ul>
+            <div id="refinement-log" class="refinement-log mt-4 border-t border-slate-900/10 pt-4" aria-live="polite" hidden>
+              <h3 class="mb-2 font-sans text-sm font-bold text-slate-900">Yang Sudah Diperbaiki</h3>
+              <ul id="refinement-log-list" class="m-0 flex list-disc flex-col gap-1.5 pl-5 text-sm text-slate-700"></ul>
             </div>
           </section>
 
-          <aside id="stage3-draft-context" class="panel companion-panel" data-guided-only="true" aria-labelledby="heading-s3-context">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <h2 id="heading-s3-context">Soal yang Lagi Dicek</h2>
-              </div>
+          <aside id="stage3-draft-context" class="panel flex min-w-0 scroll-mt-4 flex-col gap-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" data-guided-only="true" aria-labelledby="heading-s3-context">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 pb-3.5">
+              <h2 id="heading-s3-context" class="font-display text-xl font-bold tracking-tight text-slate-900">Soal yang Lagi Dicek</h2>
               <span id="s3-word-count" class="status-chip chip-neutral">0 / 65 kata</span>
             </div>
 
-            <div class="draft-preview-card">
-              <p id="s3-draft-text" class="draft-preview-text"></p>
+            <div class="rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200/80">
+              <p id="s3-draft-text" class="m-0 max-w-[65ch] text-[17px] leading-[1.72] text-slate-900"></p>
             </div>
 
-            <div class="summary-metric-card">
-              <div class="summary-row">
-                <span class="summary-label">Jawaban Sekarang</span>
-                <strong id="s3-answer" class="summary-answer tabular-nums" translate="no">—</strong>
+            <div class="rounded-xl bg-amber-50/75 px-4 py-3.5 ring-1 ring-amber-200/80">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="text-sm font-semibold text-amber-950">Jawaban Sekarang</span>
+                <strong id="s3-answer" class="font-mono text-[17px] font-semibold tabular-nums text-amber-950" translate="no">—</strong>
               </div>
             </div>
 
-            <p class="companion-note">
+            <p class="m-0 text-sm leading-relaxed text-slate-600">
               Kalau ada yang masih GAGAL, klik tombol <strong>Perbaiki Otomatis</strong> di sebelah kiri — nanti teks dan jawabannya langsung berubah di sini.
             </p>
           </aside>
@@ -460,11 +465,11 @@
 
         <!-- STAGE 4: MODUL D (TEACHER CURATION) & LIVE VERIFICATION STATUS -->
         <div id="stage-4" class="stage-section" data-stage-section="4">
-          <section id="panel-curation" class="panel" aria-labelledby="heading-curation">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <span class="module-code">Modul D</span>
-                <h2 id="heading-curation">Edit Guru (Biar Makin Pas)</h2>
+          <section id="panel-curation" class="panel min-w-0 scroll-mt-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" aria-labelledby="heading-curation">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/10 pb-3.5">
+              <div class="flex min-w-0 flex-wrap items-center gap-2.5">
+                <span class="rounded-full bg-rose-50 px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-rose-800 ring-1 ring-rose-200">Modul D</span>
+                <h2 id="heading-curation" class="font-display text-xl font-bold tracking-tight text-slate-900">Edit Guru (Biar Makin Pas)</h2>
               </div>
               <span id="editor-word-count" class="status-chip chip-neutral">0 / 65 kata</span>
             </div>
@@ -474,59 +479,57 @@
               <span id="curation-banner-text">Sip, soal sudah aman dan siap dicoba siswa!</span>
             </div>
 
-            <div class="epistemic-toolbar" role="group" aria-label="Coba Edit Cepat">
-              <span class="toolbar-label">Coba Cepat:</span>
-              <button type="button" id="btn-ep-name" class="btn btn-chip">
+            <div class="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Coba Edit Cepat">
+              <span class="text-sm font-semibold text-slate-500">Coba Cepat:</span>
+              <button type="button" id="btn-ep-name" class="btn min-h-10 rounded-full border-slate-300/90 bg-white px-3.5 py-1.5 text-sm text-slate-800 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-950 disabled:opacity-45">
                 <span class="btn-icon" data-icon="user" aria-hidden="true"></span>
                 <span>Ganti Nama Siswa</span>
               </button>
-              <button type="button" id="btn-ep-price" class="btn btn-chip">
+              <button type="button" id="btn-ep-price" class="btn min-h-10 rounded-full border-slate-300/90 bg-white px-3.5 py-1.5 text-sm text-slate-800 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-950 disabled:opacity-45">
                 <span class="btn-icon" data-icon="coins" aria-hidden="true"></span>
                 <span>Naikkan Harga (+Rp1.000)</span>
               </button>
-              <button type="button" id="btn-ep-scale" class="btn btn-chip">
+              <button type="button" id="btn-ep-scale" class="btn min-h-10 rounded-full border-slate-300/90 bg-white px-3.5 py-1.5 text-sm text-slate-800 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-950 disabled:opacity-45">
                 <span class="btn-icon" data-icon="layers" aria-hidden="true"></span>
                 <span id="btn-ep-scale-label">Tes Salah Ketik Nol (Rp)</span>
               </button>
             </div>
 
-            <div class="field-group">
-              <label for="teacher-editor">Teks Soal (bebas diedit manual kalau mau disesuaikan)</label>
+            <div class="flex min-w-0 flex-col gap-1.5">
+              <label for="teacher-editor" class="cursor-pointer text-sm font-semibold text-slate-700">Teks Soal (bebas diedit manual kalau mau disesuaikan)</label>
               <textarea id="teacher-editor" name="teacher_editor" rows="6" spellcheck="false" autocomplete="off"></textarea>
             </div>
 
-            <div class="curation-actions">
-              <button type="button" id="btn-reverify" class="btn btn-secondary">
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button type="button" id="btn-reverify" class="btn flex-1 basis-[200px] border-slate-300 bg-white text-slate-900 shadow-xs hover:border-slate-400 hover:bg-slate-50">
                 <span class="btn-icon" data-icon="shieldCheck" aria-hidden="true"></span>
                 <span>Cek Ulang</span>
               </button>
-              <button type="button" id="btn-publish" class="btn btn-primary">
+              <button type="button" id="btn-publish" class="btn flex-1 basis-[200px] bg-teal-700 text-white shadow-primary-btn hover:bg-teal-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none">
                 <span class="btn-icon" data-icon="eye" aria-hidden="true"></span>
                 <span>Lanjut ke Mode Siswa</span>
               </button>
             </div>
           </section>
 
-          <aside id="stage4-live-check" class="panel companion-panel" data-guided-only="true" aria-labelledby="heading-s4-check">
-            <div class="panel-header">
-              <div class="panel-title-group">
-                <h2 id="heading-s4-check">Status Agen &amp; Jawaban</h2>
+          <aside id="stage4-live-check" class="panel flex min-w-0 scroll-mt-4 flex-col gap-4 rounded-2xl bg-white p-5 shadow-panel sm:p-6" data-guided-only="true" aria-labelledby="heading-s4-check">
+            <div class="border-b border-slate-900/10 pb-3.5">
+              <h2 id="heading-s4-check" class="font-display text-xl font-bold tracking-tight text-slate-900">Status Agen &amp; Jawaban</h2>
+            </div>
+
+            <div class="rounded-xl bg-rose-50/75 px-4 py-3.5 ring-1 ring-rose-200/80">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="text-sm font-semibold text-rose-950">Jawaban Tersinkron</span>
+                <strong id="s4-answer" class="font-mono text-[17px] font-semibold tabular-nums text-rose-950" translate="no">—</strong>
               </div>
             </div>
 
-            <div class="summary-metric-card">
-              <div class="summary-row">
-                <span class="summary-label">Jawaban Tersinkron</span>
-                <strong id="s4-answer" class="summary-answer tabular-nums" translate="no">—</strong>
-              </div>
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-sans text-sm font-semibold text-slate-700">Status 4 Agen Setelah Diedit</h3>
+              <div id="s4-agents-mini" class="flex flex-col gap-2" aria-live="polite"></div>
             </div>
 
-            <div class="mini-section">
-              <h3 class="mini-heading">Status 4 Agen Setelah Diedit</h3>
-              <div id="s4-agents-mini" class="mini-agent-list" aria-live="polite"></div>
-            </div>
-
-            <p class="companion-note">
+            <p class="m-0 text-sm leading-relaxed text-slate-600">
               Kalau ada angka atau mata uang yang diubah di editor, tombol ke Mode Siswa dikunci dulu sampai Anda klik <strong>Cek Ulang</strong>.
             </p>
           </aside>
@@ -534,13 +537,13 @@
       </div>
 
       <!-- GUIDED BOTTOM STAGE NAVIGATION BAR -->
-      <div id="stage-nav-footer" class="stage-nav-footer" data-guided-only="true">
-        <button type="button" id="btn-stage-prev" class="btn btn-secondary">
+      <div id="stage-nav-footer" class="mt-6 flex flex-col items-stretch justify-between gap-3 rounded-2xl bg-white px-5 py-3.5 text-center shadow-panel sm:flex-row sm:items-center sm:text-left" data-guided-only="true">
+        <button type="button" id="btn-stage-prev" class="btn border-slate-300 bg-white text-slate-900 shadow-xs hover:border-slate-400 hover:bg-slate-50 disabled:opacity-45 disabled:shadow-none">
           <span class="btn-icon" data-icon="arrowLeft" aria-hidden="true"></span>
           <span>Sebelumnya</span>
         </button>
-        <span id="stage-nav-indicator" class="stage-nav-indicator">Tahap 1 dari 5</span>
-        <button type="button" id="btn-stage-next" class="btn btn-nav-next">
+        <span id="stage-nav-indicator" class="font-mono text-sm font-semibold tabular-nums text-slate-500">Tahap 1 dari 5</span>
+        <button type="button" id="btn-stage-next" class="btn bg-slate-900 text-white shadow-primary-btn hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none">
           <span id="stage-next-label">Lanjut: Rumus &amp; Draf</span>
           <span class="btn-icon" data-icon="arrowRight" aria-hidden="true"></span>
         </button>
@@ -549,46 +552,46 @@
 
     <!-- STAGE 5 / STUDENT EXERCISE VIEW -->
     <section id="view-student" class="student-view" aria-label="Mode Latihan Siswa" hidden>
-      <div class="student-shell">
-        <div class="student-topbar">
-          <button type="button" id="btn-back-teacher" class="btn btn-ghost">
+      <div class="mx-auto flex max-w-3xl flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="btn-back-teacher" class="btn border-slate-300/80 bg-white text-slate-700 shadow-xs hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900">
             <span class="btn-icon" data-icon="arrowLeft" aria-hidden="true"></span>
             <span>Kembali ke Edit Guru</span>
           </button>
-          <div id="student-chips" class="student-chips"></div>
+          <div id="student-chips" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <article class="student-card" aria-labelledby="student-heading">
-          <div class="student-card-header">
-            <h2 id="student-heading">Yuk, Kerjakan Soal Ini!</h2>
+        <article class="flex flex-col gap-5 rounded-2xl bg-white p-5 shadow-panel sm:p-8" aria-labelledby="student-heading">
+          <div class="border-b border-slate-900/10 pb-3.5">
+            <h2 id="student-heading" class="font-display text-[1.45rem] font-bold tracking-tight text-slate-900">Yuk, Kerjakan Soal Ini!</h2>
           </div>
 
-          <p id="student-problem-text" class="student-problem-text"></p>
+          <p id="student-problem-text" class="m-0 max-w-[65ch] text-[1.1875rem] leading-[1.75] text-slate-900"></p>
 
-          <div id="student-scaffolding" class="student-scaffolding" hidden>
-            <div class="scaffolding-title">Rumus Bantuan</div>
-            <div id="student-scaffolding-formula" class="scaffolding-formula" translate="no"></div>
+          <div id="student-scaffolding" class="student-scaffolding rounded-xl border border-teal-300/80 bg-teal-50/80 px-4.5 py-4 text-teal-950" hidden>
+            <div class="mb-1 text-xs font-bold uppercase tracking-wider text-teal-800">Rumus Bantuan</div>
+            <div id="student-scaffolding-formula" class="text-lg font-semibold tabular-nums text-teal-950" translate="no"></div>
           </div>
 
-          <form id="student-answer-form" class="student-answer-form" novalidate>
-            <div class="student-inputs-row">
-              <div class="field-group student-input-field">
-                <label id="student-label-1" for="student-input-1">Jawabanmu</label>
-                <input type="text" id="student-input-1" name="student_answer_1" inputmode="decimal" autocomplete="off" placeholder="Ketik angkanya di sini…">
+          <form id="student-answer-form" class="flex flex-col gap-4 border-t border-slate-900/10 pt-4" novalidate>
+            <div class="flex flex-wrap gap-3.5">
+              <div class="flex min-w-0 flex-1 basis-[220px] flex-col gap-1.5">
+                <label id="student-label-1" for="student-input-1" class="cursor-pointer text-sm font-semibold text-slate-700">Jawabanmu</label>
+                <input type="text" id="student-input-1" name="student_answer_1" inputmode="decimal" autocomplete="off" class="min-h-[46px]" placeholder="Ketik angkanya di sini…">
               </div>
 
-              <div id="student-input-2-wrap" class="field-group student-input-field" hidden>
-                <label id="student-label-2" for="student-input-2">Nilai y</label>
-                <input type="text" id="student-input-2" name="student_answer_2" inputmode="decimal" autocomplete="off" placeholder="Ketik nilai y di sini…">
+              <div id="student-input-2-wrap" class="student-input-field flex min-w-0 flex-1 basis-[220px] flex-col gap-1.5" hidden>
+                <label id="student-label-2" for="student-input-2" class="cursor-pointer text-sm font-semibold text-slate-700">Nilai y</label>
+                <input type="text" id="student-input-2" name="student_answer_2" inputmode="decimal" autocomplete="off" class="min-h-[46px]" placeholder="Ketik nilai y di sini…">
               </div>
             </div>
 
-            <div class="student-submit-row">
-              <button type="submit" id="btn-check-answer" class="btn btn-primary">
+            <div class="flex flex-wrap gap-3">
+              <button type="submit" id="btn-check-answer" class="btn bg-emerald-700 text-white shadow-primary-btn hover:bg-emerald-800">
                 <span class="btn-icon" data-icon="check" aria-hidden="true"></span>
                 <span>Cek Jawaban</span>
               </button>
-              <button type="button" id="btn-reset-answer" class="btn btn-ghost">
+              <button type="button" id="btn-reset-answer" class="btn border-slate-300/80 bg-transparent text-slate-700 hover:border-slate-400 hover:bg-slate-100 hover:text-slate-900">
                 <span>Reset</span>
               </button>
             </div>
@@ -596,18 +599,18 @@
 
           <div id="student-feedback" class="student-feedback" role="status" aria-live="polite" hidden></div>
 
-          <div id="student-steps" class="student-steps" hidden>
-            <h3>Cara Ngerjainnya</h3>
-            <ol id="student-steps-list" class="student-steps-list"></ol>
+          <div id="student-steps" class="student-steps border-t border-slate-900/10 pt-4" hidden>
+            <h3 class="mb-2.5 font-sans text-base font-bold text-slate-900">Cara Ngerjainnya</h3>
+            <ol id="student-steps-list" class="m-0 flex list-decimal flex-col gap-2 pl-5 text-[15.5px] tabular-nums text-slate-700"></ol>
           </div>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="app-footer">
-    <div class="footer-inner">
-      <p class="footer-note">
+  <footer class="border-t border-slate-900/10 bg-white px-4 py-4 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <p class="m-0 text-sm text-slate-500">
         RumusJadiCerita PBK — Simulasi generator soal cerita matematika sesuai hobi siswa (jalan 100% offline tanpa API eksternal).
       </p>
     </div>

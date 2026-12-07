@@ -17,6 +17,7 @@ temp/
 # Node / Build Caches (if added later)
 node_modules/
 dist/
+_site/
 
 # Local AI Agent Workspace & Skills
 .agents/

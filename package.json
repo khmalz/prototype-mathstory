@@ -1,0 +1,14 @@
+{
+  "name": "rumus-jadi-cerita",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Prototipe web interaktif generator soal cerita matematika berbasis hobi siswa",
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./style.css --minify",
+    "watch:css": "tailwindcss -i ./input.css -o ./style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

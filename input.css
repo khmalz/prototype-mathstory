@@ -1,0 +1,500 @@
+@import "tailwindcss";
+
+@source "./index.html";
+@source "./script.js";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Segoe UI", -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+
+  --shadow-panel:
+    0 0 0 1px rgba(15, 23, 42, 0.065),
+    0 2px 6px rgba(15, 23, 42, 0.03),
+    0 12px 28px -12px rgba(15, 23, 42, 0.08);
+  --shadow-tab:
+    0 1px 3px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  --shadow-primary-btn:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 2px rgba(15, 23, 42, 0.16);
+
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-tap-highlight-color: rgba(15, 118, 110, 0.14);
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    @apply m-0 overflow-x-hidden bg-[#F4F8F8] font-sans text-base leading-relaxed text-slate-900 antialiased;
+    font-kerning: normal;
+  }
+
+  ::selection {
+    @apply bg-teal-100 text-teal-900;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0f766e;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply m-0 font-display text-slate-900 text-balance;
+    font-variation-settings: "opsz" 32;
+    line-height: 1.25;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    @apply min-h-11 w-full rounded-[10px] border border-slate-300 bg-white px-3.5 py-2 font-sans text-base leading-normal text-slate-900 caret-teal-700 hover:border-slate-400 focus-visible:border-teal-700;
+  }
+
+  input[inputmode="decimal"],
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  textarea {
+    @apply min-h-[144px] resize-y leading-[1.68];
+  }
+}
+
+@layer components {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-icon,
+  .banner-icon,
+  .badge-icon {
+    @apply inline-flex shrink-0 items-center justify-center;
+  }
+
+  .btn-icon svg,
+  .banner-icon svg,
+  .badge-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  /* Visibility & Guided/Overview Layout Mechanics */
+  .teacher-view[hidden],
+  .student-view[hidden],
+  .param-fieldset[hidden],
+  .refinement-log[hidden],
+  .student-scaffolding[hidden],
+  .student-input-field[hidden],
+  .student-feedback[hidden],
+  .student-steps[hidden] {
+    display: none;
+  }
+
+  .teacher-view[data-layout="guided"] .stage-section {
+    display: none;
+  }
+
+  .teacher-view[data-layout="guided"][data-stage="1"] #stage-1,
+  .teacher-view[data-layout="guided"][data-stage="3"] #stage-3,
+  .teacher-view[data-layout="guided"][data-stage="4"] #stage-4 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .teacher-view[data-layout="guided"][data-stage="2"] #stage-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .teacher-view[data-layout="overview"] [data-guided-only="true"] {
+    display: none;
+  }
+
+  .teacher-view[data-layout="overview"] .stages-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .teacher-view[data-layout="overview"] .stage-section {
+    display: contents;
+  }
+
+  @media (max-width: 1023px) {
+    .teacher-view[data-layout="guided"][data-stage="1"] #stage-1,
+    .teacher-view[data-layout="guided"][data-stage="2"] #stage-2,
+    .teacher-view[data-layout="guided"][data-stage="3"] #stage-3,
+    .teacher-view[data-layout="guided"][data-stage="4"] #stage-4,
+    .teacher-view[data-layout="overview"] .stages-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Panel Highlight Ring */
+  .panel.is-highlighted {
+    box-shadow:
+      0 0 0 2px #0f766e,
+      0 0 0 5px #ccfbf1,
+      0 12px 28px -12px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Layout Switcher Active State */
+  .mode-tab {
+    @apply inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-0 bg-transparent px-3.5 py-1.5 font-sans text-sm font-semibold text-slate-600 touch-manipulation hover:bg-white/70 hover:text-slate-900 active:scale-[0.97];
+  }
+
+  .mode-tab.is-active {
+    @apply bg-white text-slate-900 shadow-tab;
+  }
+
+  /* Preset Pill Buttons with Vivid Case Colors */
+  .preset-btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-slate-300/90 bg-white px-4 py-1.5 font-sans text-sm font-semibold text-slate-800 touch-manipulation hover:border-slate-400 hover:bg-slate-50 active:scale-[0.97];
+  }
+
+  #preset-case1.is-active {
+    @apply border-teal-600 bg-teal-50 text-teal-900;
+  }
+
+  #preset-case2.is-active {
+    @apply border-amber-500 bg-amber-50 text-amber-950;
+  }
+
+  #preset-case3.is-active {
+    @apply border-emerald-600 bg-emerald-50 text-emerald-950;
+  }
+
+  /* 5-Stage Floating Pill-Track Stepper */
+  .stepper-inner {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background-color: #e6eeee;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .step-btn {
+    @apply inline-flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-[10px] border-0 bg-transparent px-3 py-1.5 text-left font-sans text-sm font-semibold text-slate-600 touch-manipulation hover:bg-white/70 hover:text-slate-900 active:scale-[0.98];
+  }
+
+  .step-btn:focus-visible {
+    z-index: 2;
+    box-shadow: 0 0 0 2px #e6eeee, 0 0 0 4px #0f766e;
+  }
+
+  .step-btn.is-active {
+    @apply bg-white text-slate-900 shadow-tab;
+  }
+
+  .step-btn.is-done {
+    @apply text-slate-900;
+  }
+
+  .step-num {
+    @apply inline-flex shrink-0 items-center justify-center rounded-full bg-slate-900/5 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-slate-600;
+  }
+
+  .step-btn[data-stage="1"].is-active .step-num {
+    @apply bg-teal-700 text-white;
+  }
+
+  .step-btn[data-stage="2"].is-active .step-num {
+    @apply bg-sky-700 text-white;
+  }
+
+  .step-btn[data-stage="3"].is-active .step-num {
+    @apply bg-amber-700 text-white;
+  }
+
+  .step-btn[data-stage="4"].is-active .step-num {
+    @apply bg-rose-700 text-white;
+  }
+
+  .step-btn[data-stage="5"].is-active .step-num {
+    @apply bg-emerald-700 text-white;
+  }
+
+  .step-btn.is-done .step-num {
+    @apply bg-emerald-100 text-emerald-900;
+  }
+
+  .step-text {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    .stepper-inner {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .step-btn {
+      grid-column: span 2;
+    }
+
+    .step-btn:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .stepper-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .step-btn,
+    .step-btn:nth-child(n + 4) {
+      flex: 1 1 auto;
+      min-width: max-content;
+      padding: 0.45rem 0.65rem;
+      gap: 0.4rem;
+    }
+  }
+
+  /* Stepper Status Pills */
+  .step-pill {
+    @apply ml-auto shrink-0 rounded-full border border-transparent px-2 py-0.5 font-mono text-xs font-semibold tabular-nums;
+  }
+
+  .step-pill.pill-pass {
+    @apply border-emerald-600/60 bg-emerald-50 text-emerald-900;
+  }
+
+  .step-pill.pill-fail {
+    @apply border-rose-600/60 bg-rose-50 text-rose-900;
+  }
+
+  .step-pill.pill-warn {
+    @apply border-amber-600/60 bg-amber-50 text-amber-900;
+  }
+
+  /* Status Chips (Dynamic Class Updates in script.js) */
+  .status-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-transparent px-2.5 py-0.5 text-[13px] font-semibold tabular-nums;
+  }
+
+  .chip-neutral {
+    @apply border-slate-200 bg-slate-100 text-slate-700;
+  }
+
+  .chip-pass {
+    @apply border-emerald-600/60 bg-emerald-50 text-emerald-900;
+  }
+
+  .chip-fail {
+    @apply border-rose-600/60 bg-rose-50 text-rose-900;
+  }
+
+  .chip-warn {
+    @apply border-amber-600/60 bg-amber-50 text-amber-900;
+  }
+
+  /* Shared Tactile Buttons */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-transparent px-4 py-2 font-sans text-[15px] font-semibold no-underline touch-manipulation active:scale-[0.97] disabled:cursor-not-allowed;
+  }
+
+  /* Code Tabs (Modul B Dark Surface) */
+  .code-tab {
+    @apply min-h-[34px] cursor-pointer rounded-[7px] border-0 bg-transparent px-3 py-1 font-sans text-[13px] font-semibold text-slate-300 touch-manipulation hover:bg-[#1E3238] hover:text-white active:scale-[0.97];
+  }
+
+  .code-tab.is-active {
+    @apply bg-[#1E3238] text-sky-300 ring-1 ring-sky-400/50;
+  }
+
+  .code-tab:focus-visible {
+    box-shadow: 0 0 0 2px #0f1d21, 0 0 0 4px #38bdf8;
+  }
+
+  .tok-com {
+    color: #94a3b8;
+  }
+
+  .tok-kw {
+    color: #7dd3fc;
+    font-weight: 500;
+  }
+
+  .tok-num {
+    color: #fcd34d;
+  }
+
+  .tok-fn {
+    color: #6ee7b7;
+  }
+
+  .tok-str {
+    color: #fda4af;
+  }
+
+  /* Modul C: 4 Autonomous Evaluator Cards */
+  .agent-card {
+    @apply flex min-w-0 flex-col gap-2 rounded-xl bg-slate-50/85 p-4 ring-1 ring-slate-200/80;
+  }
+
+  .agent-card.status-pass {
+    @apply bg-emerald-50/45 ring-emerald-200/85;
+  }
+
+  .agent-card.status-fail {
+    @apply bg-rose-50 ring-rose-300;
+  }
+
+  .agent-card-top {
+    @apply flex items-start justify-between gap-2;
+  }
+
+  .agent-name {
+    @apply font-sans text-[15px] font-bold text-slate-900;
+  }
+
+  .agent-badge {
+    @apply inline-flex shrink-0 items-center gap-1 rounded-full border border-transparent px-2.5 py-0.5 font-mono text-xs font-semibold;
+  }
+
+  .agent-badge.badge-pass {
+    @apply border-emerald-600/60 bg-emerald-50 text-emerald-900;
+  }
+
+  .agent-badge.badge-fail {
+    @apply border-rose-600/60 bg-rose-100/80 text-rose-900;
+  }
+
+  .agent-metric {
+    @apply text-sm font-semibold tabular-nums text-slate-900;
+  }
+
+  .agent-card.status-fail .agent-metric {
+    @apply text-rose-900;
+  }
+
+  .agent-reason {
+    @apply m-0 break-words text-sm leading-normal text-slate-600;
+  }
+
+  /* Companion Mini Agent Rows (Stage 1 & Stage 4) */
+  .mini-agent-item {
+    @apply flex items-start justify-between gap-3 rounded-[10px] bg-slate-50/90 px-3.5 py-2.5 ring-1 ring-slate-200/75;
+  }
+
+  .mini-agent-item.status-fail {
+    @apply bg-rose-50 ring-rose-200;
+  }
+
+  .mini-agent-info {
+    @apply flex min-w-0 flex-col gap-0.5;
+  }
+
+  .mini-agent-name {
+    @apply text-sm font-semibold text-slate-900;
+  }
+
+  .mini-agent-detail {
+    @apply text-[13px] leading-snug text-slate-600;
+  }
+
+  .mini-agent-item.status-fail .mini-agent-detail {
+    @apply text-rose-900;
+  }
+
+  /* Modul D: Teacher Curation Banner */
+  .curation-banner {
+    @apply mb-4 flex items-center gap-2.5 rounded-xl border border-transparent px-4 py-3 text-[15px] font-semibold;
+  }
+
+  .curation-banner.is-verified {
+    @apply border-emerald-600/50 bg-emerald-50 text-emerald-900;
+  }
+
+  .curation-banner.is-warning {
+    @apply border-amber-600/50 bg-amber-50 text-amber-900;
+  }
+
+  .curation-banner.is-error {
+    @apply border-rose-600/50 bg-rose-50 text-rose-900;
+  }
+
+  /* Modul E: Student Answer Feedback */
+  .student-feedback {
+    @apply flex items-start gap-2.5 rounded-xl border border-transparent px-4 py-3.5 text-base font-semibold;
+  }
+
+  .student-feedback.is-correct {
+    @apply border-emerald-600/50 bg-emerald-50 text-emerald-900;
+  }
+
+  .student-feedback.is-wrong {
+    @apply border-rose-600/50 bg-rose-50 text-rose-900;
+  }
+
+  /* Opt-In Motion Discipline */
+  @media (prefers-reduced-motion: no-preference) {
+    .skip-link {
+      transition: top 160ms var(--ease-snappy);
+    }
+
+    .mode-tab,
+    .preset-btn,
+    .step-btn,
+    .code-tab,
+    .btn {
+      transition:
+        background-color 160ms var(--ease-snappy),
+        border-color 160ms var(--ease-snappy),
+        color 160ms var(--ease-snappy),
+        box-shadow 160ms var(--ease-snappy),
+        transform 120ms var(--ease-snappy);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      transition:
+        border-color 160ms var(--ease-snappy),
+        box-shadow 160ms var(--ease-snappy);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .btn:hover:not(:disabled),
+    .preset-btn:hover {
+      transform: translateY(-1px);
+    }
+  }
+}

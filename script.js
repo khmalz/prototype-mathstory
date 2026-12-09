@@ -860,7 +860,7 @@
     const sentenceInfo = getSentenceMetrics(text);
 
     // 1. Mathematical Accuracy Agent
-    let accuracy = { status: 'PASS', metric: '', reason: '' };
+    let accuracy = { status: 'PASS', metric: '', reason: '', causes: [] };
     if (input.topic === 'linear') {
       const c = Number(input.linear.c);
       const m = Number(input.linear.m);
@@ -871,7 +871,8 @@
         accuracy = {
           status: 'FAIL',
           metric: 'Parameter tidak lengkap',
-          reason: 'Pastikan nilai c, m, dan x berupa angka valid agar kunci jawaban dapat dihitung.'
+          reason: 'Pastikan nilai c, m, dan x berupa angka valid agar kunci jawaban dapat dihitung.',
+          causes: ['invalid']
         };
       } else {
         const missing = [];
@@ -901,19 +902,22 @@
           accuracy = {
             status: 'FAIL',
             metric: 'Angka hilang: ' + missing.join(', '),
-            reason: 'Angka ' + missing.join(', ') + ' belum ketemu di teks soal. Pastikan semua angka input ada di ceritanya ya.'
+            reason: 'Angka ' + missing.join(', ') + ' belum ketemu di teks soal. Pastikan semua angka input ada di ceritanya ya.',
+            causes: ['missing']
           };
         } else if (eqMismatch) {
           accuracy = {
             status: 'FAIL',
             metric: 'Rumus nggak sinkron',
-            reason: eqMismatch + ' Samakan rumusnya di teks atau klik Buat Ulang Soal.'
+            reason: eqMismatch + ' Samakan rumusnya di teks atau klik Buat Ulang Soal.',
+            causes: ['eq_mismatch']
           };
         } else {
           accuracy = {
             status: 'PASS',
             metric: 'Jawaban: ' + anchor.answerDisplay,
-            reason: 'Semua angka (c, m, x) cocok sama hitungan rumusnya.'
+            reason: 'Semua angka (c, m, x) cocok sama hitungan rumusnya.',
+            causes: []
           };
         }
       }
@@ -924,36 +928,58 @@
         accuracy = {
           status: 'FAIL',
           metric: 'Determinan D = 0',
-          reason: 'Dua persamaan ini nggak punya satu jawaban pasti. Ubah angkanya biar a₁b₂ ≠ a₂b₁.'
+          reason: 'Dua persamaan ini nggak punya satu jawaban pasti. Ubah angkanya biar a₁b₂ ≠ a₂b₁.',
+          causes: ['zero_det']
         };
       } else if (!ans.isPositiveSol) {
         accuracy = {
           status: 'FAIL',
           metric: 'x = ' + formatIdNumber(ans.x, 2, false) + ', y = ' + formatIdNumber(ans.y, 2, false),
-          reason: 'Hasil x dan y harus angka bulat positif biar masuk akal buat jumlah barang.'
-        };
-      } else if (ans.isSymmetric) {
-        accuracy = {
-          status: 'FAIL',
-          metric: 'x = ' + Math.round(ans.x) + ', y = ' + Math.round(ans.y) + ' (Kembar)',
-          reason: 'Soal terlalu gampang ditebak karena jawabannya kembar (x = y). Ubah c₂ biar nilai x ≠ y.'
+          reason: 'Hasil x dan y harus angka bulat positif biar masuk akal buat jumlah barang.',
+          causes: ['non_positive']
         };
       } else {
+        const causes = [];
+        const metrics = [];
+        const reasons = [];
+
+        if (ans.isSymmetric) {
+          causes.push('symmetric');
+          metrics.push('x = ' + Math.round(ans.x) + ', y = ' + Math.round(ans.y) + ' (Kembar)');
+          reasons.push('Soal terlalu gampang ditebak karena jawabannya kembar (x = y). Ubah c₂ biar nilai x ≠ y.');
+        }
+
+        const hasChestChallenge = /tantangan/i.test(text) && /peti/i.test(text);
+        const hasExplicitMapping = /(setiap|tiap)\s*(1|satu)?\s*tantangan/i.test(text);
+        if (hasChestChallenge && !hasExplicitMapping) {
+          causes.push('implicit');
+          metrics.push('Premis tantangan–peti implisit');
+          reasons.push('Ada premis yang ke-skip: belum dijelasin kalau setiap 1 tantangan dapetnya tepat 1 peti.');
+        }
+
         const required = [coeffs.c1, coeffs.a2, coeffs.b2, coeffs.c2];
         if (coeffs.a1 !== 1) required.push(coeffs.a1);
         if (coeffs.b1 !== 1) required.push(coeffs.b1);
         const missing = required.filter(function (v) { return !includesNumericValue(extracted.values, v); });
         if (missing.length > 0) {
+          causes.push('missing');
+          metrics.push('Angka hilang: ' + missing.join(', '));
+          reasons.push('Angka (' + missing.join(', ') + ') belum semuanya muncul di teks soal.');
+        }
+
+        if (causes.length > 0) {
           accuracy = {
             status: 'FAIL',
-            metric: 'Angka hilang',
-            reason: 'Angka (' + missing.join(', ') + ') belum semuanya muncul di teks soal.'
+            metric: metrics.join(' · '),
+            reason: reasons.join(' '),
+            causes: causes
           };
         } else {
           accuracy = {
             status: 'PASS',
             metric: 'x = ' + Math.round(ans.x) + ', y = ' + Math.round(ans.y),
-            reason: 'Jawabannya angka bulat positif dan nggak kembar (pas buat nguji pemahaman).'
+            reason: 'Jawabannya angka bulat positif, nggak kembar, dan premis soalnya jelas.',
+            causes: []
           };
         }
       }
@@ -965,7 +991,8 @@
         accuracy = {
           status: 'FAIL',
           metric: 'Ukuran nggak valid',
-          reason: 'Panjang dan lebar dua benda harus lebih dari 0.'
+          reason: 'Panjang dan lebar dua benda harus lebih dari 0.',
+          causes: ['invalid']
         };
       } else {
         const reqDims = [eff.p1, eff.l1, eff.p2, eff.l2];
@@ -974,13 +1001,15 @@
           accuracy = {
             status: 'FAIL',
             metric: 'Ukuran hilang',
-            reason: 'Angka ukuran (' + missing.map(function (v) { return formatIdNumber(v, 4, false); }).join(', ') + ') belum lengkap di teks soal.'
+            reason: 'Angka ukuran (' + missing.map(function (v) { return formatIdNumber(v, 4, false); }).join(', ') + ') belum lengkap di teks soal.',
+            causes: ['missing']
           };
         } else {
           accuracy = {
             status: 'PASS',
             metric: 'Luas: ' + anchor.answerDisplay,
-            reason: 'Hitungan luas gabungan L = L₁ + L₂ sudah pas buat kedua benda.'
+            reason: 'Hitungan luas gabungan L = L₁ + L₂ sudah pas buat kedua benda.',
+            causes: []
           };
         }
       }
@@ -1074,17 +1103,8 @@
     const textLower = text.toLowerCase();
     const hasKeyword = keyword !== '' && textLower.indexOf(keywordLower) !== -1;
     const hasGenericGame = /\bgame\s+online\b/i.test(text) && textLower.indexOf('roblox') === -1;
-    const hasAmbiguousGold = /peti\s+emas/i.test(text) && /koin\s+emas/i.test(text);
 
-    if (!hasKeyword && hasAmbiguousGold) {
-      authenticity = {
-        status: 'FAIL',
-        metric: 'Terlalu umum & bikin bingung',
-        reason: 'Ceritanya masih pakai istilah umum' +
-          (hasGenericGame ? ' ("game online")' : '') +
-          ' tanpa nyebut hobi "' + keyword + '", plus ada "peti emas" dan "koin emas" yang mirip banget (ganti aja jadi "peti berlian").'
-      };
-    } else if (!hasKeyword) {
+    if (!hasKeyword) {
       authenticity = {
         status: 'FAIL',
         metric: 'Hobi spesifik belum masuk',
@@ -1092,25 +1112,18 @@
           (hasGenericGame ? ' (masih pakai istilah umum "game online").' : '.') +
           ' Masukin hobi spesifiknya biar relate.'
       };
-    } else if (hasAmbiguousGold) {
-      authenticity = {
-        status: 'FAIL',
-        metric: 'Nama benda mirip',
-        reason: 'Kata "peti emas" sama "koin emas" mirip banget dan bikin siswa bingung. Ganti nama petinya (misal "peti berlian").'
-      };
     } else {
       authenticity = {
         status: 'PASS',
         metric: 'Hobi "' + keyword + '" cocok',
-        reason: 'Kata kunci hobi sudah masuk dengan pas, nggak terlalu umum dan nggak bikin bingung.'
+        reason: 'Kata kunci hobi spesifik "' + keyword + '" sudah masuk dengan pas di teks soal.'
       };
     }
 
     // 4. Reading-Level & SNI Agent
     let readingLevel = { status: 'PASS', metric: '', reason: '' };
     const maxW = Math.max(10, Number(input.maxWords) || 65);
-    const hasChestChallenge = /tantangan/i.test(text) && /peti/i.test(text);
-    const hasExplicitMapping = /(setiap|tiap)\s*(1|satu)?\s*tantangan/i.test(text);
+    const hasAmbiguousGold = /peti\s+emas/i.test(text) && /koin\s+emas/i.test(text);
 
     const expectedParams = getExpectedNumericParams(input, anchor);
     const decorativeNumbers = [];
@@ -1125,11 +1138,11 @@
       }
     });
 
-    if (hasChestChallenge && !hasExplicitMapping) {
+    if (hasAmbiguousGold) {
       readingLevel = {
         status: 'FAIL',
-        metric: wordCount + ' / ' + maxW + ' kata (Aturan belum jelas)',
-        reason: 'Ada info yang ke-skip: belum dijelasin kalau setiap 1 tantangan dapetnya tepat 1 peti.'
+        metric: 'Nama benda mirip',
+        reason: 'Kata "peti emas" sama "koin emas" mirip banget dan bikin siswa bingung. Ganti nama petinya (misal "peti berlian").'
       };
     } else if (decorativeNumbers.length > 0) {
       const decStr = decorativeNumbers.map(function (n) { return formatIdNumber(n, 4, false); }).join(', ');
@@ -1212,36 +1225,67 @@
     // 1. Accuracy Fixes
     if (ev.accuracy.status === 'FAIL') {
       if (input.topic === 'spldv') {
+        const causes = Array.isArray(ev.accuracy.causes) ? ev.accuracy.causes : [];
         const a1 = Number(input.spldv.a1);
         const b1 = Number(input.spldv.b1);
         const c1 = Number(input.spldv.c1);
         let a2 = Number(input.spldv.a2);
         let b2 = Number(input.spldv.b2);
         const c2 = Number(input.spldv.c2);
+        const detZero = a1 * b2 - a2 * b1 === 0;
+        const needsNumericFix =
+          detZero ||
+          causes.indexOf('zero_det') !== -1 ||
+          causes.indexOf('non_positive') !== -1 ||
+          causes.indexOf('symmetric') !== -1;
 
-        if (a1 * b2 - a2 * b1 === 0) {
-          b2 += 1;
-          input.spldv.b2 = b2;
-          logs.push('Cek Hitungan: Geser b₂ jadi ' + b2 + ' biar ada jawaban pastinya (D ≠ 0).');
-        }
-
-        if (input.hobbyPreset === 'roblox' && a1 === 1 && b1 === 1 && c1 === 40 && a2 === 2 && b2 === 5 && c2 === 140) {
-          input.spldv.c2 = 155;
-          logs.push('Cek Hitungan: Ubah total koin c₂ dari 140 ke 155 biar jawabannya nggak kembar (jadi x = 15, y = 25).');
-        } else {
-          const found = findNonSymmetricSpldvC2(a1, b1, c1, a2, b2, c2);
-          if (found) {
-            input.spldv.c2 = found.c2;
-            logs.push('Cek Hitungan: Sesuaikan c₂ jadi ' + found.c2 + ' biar ketemu angka bulat nggak kembar (x = ' + found.x + ', y = ' + found.y + ').');
-          } else {
-            const targetX = 12;
-            const targetY = 18;
-            input.spldv.c1 = a1 * targetX + b1 * targetY;
-            input.spldv.c2 = a2 * targetX + b2 * targetY;
-            logs.push('Cek Hitungan: Atur ulang c₁ = ' + input.spldv.c1 + ' dan c₂ = ' + input.spldv.c2 + ' biar hasilnya bulat dan nggak kembar (x = 12, y = 18).');
+        if (needsNumericFix) {
+          if (detZero) {
+            b2 += 1;
+            input.spldv.b2 = b2;
+            logs.push('Cek Hitungan: Geser b₂ jadi ' + b2 + ' biar ada jawaban pastinya (D ≠ 0).');
           }
+
+          if (input.hobbyPreset === 'roblox' && a1 === 1 && b1 === 1 && c1 === 40 && a2 === 2 && b2 === 5 && c2 === 140) {
+            input.spldv.c2 = 155;
+            logs.push('Cek Hitungan: Ubah total koin c₂ dari 140 ke 155 biar jawabannya nggak kembar (jadi x = 15, y = 25).');
+          } else {
+            const found = findNonSymmetricSpldvC2(a1, b1, c1, a2, b2, c2);
+            if (found) {
+              input.spldv.c2 = found.c2;
+              logs.push('Cek Hitungan: Sesuaikan c₂ jadi ' + found.c2 + ' biar ketemu angka bulat nggak kembar (x = ' + found.x + ', y = ' + found.y + ').');
+            } else {
+              const targetX = 12;
+              const targetY = 18;
+              input.spldv.c1 = a1 * targetX + b1 * targetY;
+              input.spldv.c2 = a2 * targetX + b2 * targetY;
+              logs.push('Cek Hitungan: Atur ulang c₁ = ' + input.spldv.c1 + ' dan c₂ = ' + input.spldv.c2 + ' biar hasilnya bulat dan nggak kembar (x = 12, y = 18).');
+            }
+          }
+          needsRegenerateFromParams = true;
         }
-        needsRegenerateFromParams = true;
+
+        if (causes.indexOf('missing') !== -1) {
+          needsRegenerateFromParams = true;
+          logs.push('Cek Hitungan: Sinkronkan ulang semua angka SPLDV di teks soal.');
+        }
+
+        if (causes.indexOf('implicit') !== -1) {
+          state.draft.flags.implicitMapping = false;
+          if (!needsRegenerateFromParams) {
+            if (/tantangan/i.test(workingText) && /peti/i.test(workingText) && !/(setiap|tiap)\s*(1|satu)?\s*tantangan/i.test(workingText)) {
+              const updatedText = workingText.replace(/(tantangan[^.]*\.)/i, '$1 Setiap 1 tantangan yang diselesaikan memberikan tepat 1 peti.');
+              if (updatedText !== workingText) {
+                workingText = updatedText;
+              } else {
+                needsRegenerateFromParams = true;
+              }
+            } else {
+              needsRegenerateFromParams = true;
+            }
+          }
+          logs.push('Cek Hitungan: Tambahin kalimat jelas "Setiap 1 tantangan yang diselesaikan memberikan tepat 1 peti." biar premis soalnya lengkap.');
+        }
       } else {
         needsRegenerateFromParams = true;
         logs.push('Cek Hitungan: Sinkronkan ulang semua angka dan rumus di soal.');
@@ -1277,7 +1321,6 @@
     // 3. Authenticity Fixes
     if (ev.authenticity.status === 'FAIL') {
       state.draft.flags.useGenericHobby = false;
-      state.draft.flags.ambiguousEntity = false;
       const kw = getActiveKeyword(input);
       if (!needsRegenerateFromParams) {
         if (/\bgame\s+online\b/i.test(workingText) && workingText.toLowerCase().indexOf(kw.toLowerCase()) === -1) {
@@ -1285,26 +1328,27 @@
         } else if (workingText.toLowerCase().indexOf(kw.toLowerCase()) === -1) {
           workingText = 'Dalam konteks ' + kw + ', ' + workingText.charAt(0).toLowerCase() + workingText.slice(1);
         }
-        workingText = workingText.replace(/peti\s+emas/gi, 'peti berlian');
       }
-      logs.push('Cek Hobi: Masukin kata kunci "' + kw + '" dan ganti "peti emas" jadi "peti berlian" biar nggak mirip sama "koin emas".');
+      logs.push('Cek Hobi: Masukin kata kunci "' + kw + '" biar sesuai minat spesifik siswa.');
     }
 
     // 4. Reading-Level & SNI Fixes
     if (ev.readingLevel.status === 'FAIL') {
-      state.draft.flags.implicitMapping = false;
       state.draft.flags.conciseMode = true;
-      if (/SNI:/i.test(ev.readingLevel.metric)) {
+      if (/Nama benda mirip/i.test(ev.readingLevel.metric) || (/peti\s+emas/i.test(workingText) && /koin\s+emas/i.test(workingText))) {
+        state.draft.flags.ambiguousEntity = false;
+        if (!needsRegenerateFromParams) {
+          workingText = workingText.replace(/peti\s+emas/gi, 'peti berlian');
+        }
+        logs.push('Cek Bahasa & SNI: Ganti "peti emas" jadi "peti berlian" biar nggak rancu sama "koin emas".');
+      } else if (/SNI:/i.test(ev.readingLevel.metric)) {
         needsRegenerateFromParams = true;
         logs.push('Cek Bahasa & SNI: Hapus angka pengecoh di luar rumus.');
       } else {
-        if (!needsRegenerateFromParams && /tantangan/i.test(workingText) && /peti/i.test(workingText) && !/(setiap|tiap)\s*(1|satu)?\s*tantangan/i.test(workingText)) {
-          workingText = workingText.replace(/(tantangan[^.]*\.)/i, '$1 Setiap 1 tantangan yang diselesaikan memberikan tepat 1 peti.');
-        }
-        if (countWords(workingText) > input.maxWords) {
+        if (countWords(workingText) > input.maxWords || (isSDGrade(input.grade) && getSentenceMetrics(workingText).avgWords > 18)) {
           needsRegenerateFromParams = true;
         }
-        logs.push('Cek Bahasa & SNI: Tambahin kalimat jelas "Setiap 1 tantangan ... tepat 1 peti" dan rapikan panjang kalimatnya.');
+        logs.push('Cek Bahasa & SNI: Ringkas dan rapikan kalimat biar pas sama batas kata serta jenjang siswa.');
       }
     }
 

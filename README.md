@@ -26,7 +26,7 @@ Aplikasi ini jalan **100% di browser** tanpa API AI eksternal atau server backen
 ## 3 Contoh Kasus Siap Demo
 
 - **Kasus 1 — Linear (`Kedai Es Teh Nusantara`):** Soal cerita dengan rumus bantuan buat SMP Kelas 7 (`Rp25.000`, `Rp3.000`, `x = 4` → `Rp13.000`) plus demo cek nominal Rupiah yang nggak wajar.
-- **Kasus 2 — SPLDV (`Roblox`):** Awalnya sengaja punya 3 masalah (jawaban kembar `x = y = 20`, istilah umum `"game online"` & `"peti emas"`/`"koin emas"`, dan aturan tantangan yang belum ditulis), lalu dibenerin otomatis jadi `x = 15, y = 25`.
+- **Kasus 2 — SPLDV (`Roblox`):** Awalnya sengaja punya 4 masalah: jawaban kembar `x = y = 20` (Cek Hitungan), premis `"1 tantangan = 1 peti"` belum ditulis (Cek Hitungan), istilah umum `"game online"` bukan Roblox (Cek Hobi), serta `"peti emas"` vs. `"koin emas"` yang membingungkan (Cek Bahasa & SNI). Lalu dibenerin otomatis dalam satu siklus jadi `x = 15, y = 25`.
 - **Kasus 3 — Geometri SD (`Unit PC & Keyboard`):** Awalnya ditolak karena pakai 4 angka di belakang koma (`0,2451 m²`) buat anak SD, lalu dikonversi otomatis ke sentimeter bulat (`2451 cm²`).
 
 ---

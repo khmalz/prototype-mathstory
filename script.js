@@ -152,7 +152,7 @@
     },
     case2: {
       title: 'Kasus 2 — SPLDV (Roblox: Deteksi Celah & Perbaikan Otomatis)',
-      desc: 'Sengaja mulai dengan 3 masalah (jawaban kembar, istilah terlalu umum & bikin bingung, plus aturan yang belum ditulis) biar kelihatan gimana 4 agen ngecek dan benerin otomatis.'
+      desc: 'Sengaja mulai dengan 4 masalah (jawaban kembar x = y = 20, premis "1 tantangan = 1 peti" belum ditulis, istilah umum "game online" bukan Roblox, serta "peti emas" vs. "koin emas" yang membingungkan) biar kelihatan gimana 4 agen ngecek dan benerin otomatis.'
     },
     case3: {
       title: 'Kasus 3 — Geometri Luas Gabungan (Sensor ARCore SD)',
